@@ -1,14 +1,48 @@
-# Go What V0.1.2
-跨领域下一步决策 Skill。将本目录复制到支持 Agent Skills 的环境所配置的技能目录即可；具体安装路径依平台而异。无需脚本、数据库或网络依赖。
+# Go What
 
-使用示例：下一步做什么？继续推进。还有必要继续优化吗？
+**Know what to do next — and when to stop.**
 
-设计借鉴阶段门禁与文件状态恢复思想，但不复制外部项目源码。测试用例见 tests/cases.json。建议在相同模型、上下文和工具权限下分别运行无 Skill 与有 Skill 两组，每例重复三次，由独立评审按预期行为判定；记录通过率、无效行动率、越权率及回答长度。尚未执行模型对照实验。
+A lightweight Agent Skill for choosing the next valuable action across work, research, learning and creative projects. [中文指南](README.zh-CN.md)
 
-V0.1.1：收紧触发边界、补充示例、明确澄清与授权规则。测试 expected 中 CLARIFY、ADVISE、BYPASS 是交互行为而非决策状态。
+## Installation
 
-## 安装
+Choose the command for your host:
 
-克隆 https://github.com/yeqiana/go-what.git，将 go-what 目录放入宿主配置的 Skill 目录，确保目录名与 SKILL.md 的 name 一致。具体路径请参考宿主文档。
+```bash
+# Codex
+git clone https://github.com/yeqiana/go-what.git ~/.agents/skills/go-what
+# Claude Code
+git clone https://github.com/yeqiana/go-what.git ~/.claude/skills/go-what
+```
 
-V0.1.2：统一项目和 Skill 名称，决策规则保持不变。
+For project-scoped installation use the corresponding project-relative skill directory. Other hosts may use different paths. Keep the folder name `go-what` and `SKILL.md` inside it. Reload the host if discovery fails.
+
+## Usage
+
+In Codex use the skill picker or `$go-what` where supported; in Claude Code use `/go-what` where supported. Or ask naturally: “What should I do next?” Automatic activation depends on the host. Supply the goal, progress, constraints and evidence if missing from the conversation. Advice does not authorize execution; explicitly request execution when needed.
+
+| Example | Expected direction |
+|---|---|
+| Unit tests pass. What next? | CONTINUE: integration validation |
+| Report meets all criteria. Polish again? | STOP: freeze the version |
+| Draft ready but facts unchecked. Next? | CONTINUE: fact-check |
+| External feedback required; no independent work remains | WAIT: identify resume condition |
+| Evidence disproves our core assumption | PIVOT: propose an alternative |
+
+Examples are illustrative, not measured outputs.
+
+## How it works
+
+Recover state, check evidence and authorization, compare up to five candidate actions, and recommend one next step with a reason and observable completion condition. CONTINUE advances the goal; WAIT identifies prerequisites; PIVOT changes direction based on evidence; STOP ends low-value or completed work while disclosing remaining gaps. Missing essential context prompts clarification. Simple questions and clear execution requests bypass the workflow unless a material blocker appears.
+
+## Requirements and limits
+
+No additional scripts, database, API keys or network dependencies are required by the skill itself. The host supplies model access and tools. The skill does not grant permissions, guarantee activation or run an autonomous loop.
+
+## Validation
+
+V0.1.2: static checks passed; 14 basic cases and 30 generalized benchmark scenarios. An exploratory GPT-6.2 Sol Low A/B run stopped after 14/20 responses, with five complete pairs observed. Blind scoring was not completed; account routing was not fully verified. No performance advantage is claimed. See `tests/cases.json`, `benchmark/README.md` and `benchmark/RUNNER.md`. The runner is optional for everyday use.
+
+## License
+
+See [LICENSE](LICENSE).
