@@ -4,46 +4,59 @@
 
 [简体中文](README.zh-CN.md)
 
-A lightweight, cross-domain Agent Skill for choosing the next valuable action when a task is uncertain, blocked, or approaching completion. Not an autonomous execution loop.
+A lightweight, cross-domain Agent Skill for choosing the next valuable action. No additional scripts, database or API key required.
 
 ## Quick start
 
-From your project root (Codex):
-
 ```sh
-git clone https://github.com/yeqiana/go-what.git .agents/skills/go-what
+git clone https://github.com/yeqiana/go-what.git
 ```
 
-For Claude Code, use `.claude/skills/go-what` as the destination. For other hosts, consult their Agent Skills documentation. Keep the folder name go-what and ensure it contains SKILL.md. No additional scripts, database or API key are required by the skill itself.
+Copy the cloned directory into your host's skill directory, keeping the name go-what and SKILL.md at its root.
+
+| Host | Typical project-local destination |
+| --- | --- |
+| Codex | .agents/skills/go-what/ |
+| Claude Code | .claude/skills/go-what/ |
+| Other hosts | Configured skill directory |
+
+Consult current host documentation for personal installation. Reload the host if necessary and verify skill discovery.
 
 ## Usage
 
-Ask naturally: "What should I do next?", "Is this worth continuing?", or "We are blocked; what now?" Where supported, explicitly invoke go-what, e.g. `$go-what` in Codex or `/go-what` in Claude Code. Automatic invocation depends on the host. Provide goals, verified results, constraints and acceptance criteria if missing. Asking for advice does not authorize execution.
+In Codex, mention `$go-what` when explicit skill mentions are supported. In Claude Code, try `/go-what` when exposed as a command. Otherwise ask the agent to use Go What by name.
 
-| Situation | Expected decision |
-|---|---|
-| Unit tests pass but integration is unverified | CONTINUE: verify integration |
-| Report meets all acceptance criteria | STOP: freeze the report |
-| Essential external permission is missing | WAIT: identify resumption conditions |
-| Research disproves the core assumption | PIVOT: validate an alternative |
-| Draft is ready but historical facts are unchecked | CONTINUE: verify facts |
+Natural language can trigger the skill on hosts supporting automatic skill selection:
 
-Illustrative examples, not measured outputs.
+- What should I do next?
+- Is another optimization round worthwhile?
+- We are blocked. What useful work remains?
+- Use Go What to choose and execute the next action within existing permissions.
+
+Provide the goal, evidence and constraints, or let the agent recover them from accessible context. Asking for advice does not authorize execution.
+
+## Examples
+
+Illustrative expected behavior, not measured benchmark outputs.
+
+| Situation | Decision |
+| --- | --- |
+| Draft finished, facts unchecked | CONTINUE: verify key facts |
+| Acceptance criteria satisfied | STOP: freeze the result |
+| Required permission missing, no independent work | WAIT: identify the resumption condition |
+| Core assumption disproved | PIVOT: propose an alternative |
 
 ## How it works
 
-Restore task state, check evidence and authorization, compare up to five feasible actions, and normally recommend one. Consider goal contribution, unlocking value, information gain, cost, risk, reversibility and timing.
+Recover goals, evidence and constraints; check authorization and completion; compare up to five feasible actions by value, cost, risk and reversibility. Select one action by default. Ask a focused question when essential context is missing.
 
-- CONTINUE: choose a valuable action.
-- WAIT: identify blockers and resumption conditions.
-- PIVOT: change direction based on evidence.
-- STOP: finish when the goal is met or further effort is not worthwhile; disclose remaining gaps.
-
-Clarify missing critical information. Bypass simple questions and explicit routine continuation unless new risks or blockers emerge. Destructive actions, extra costs and major changes require confirmation.
+Do not replan simple questions or clear execution instructions. Go What does not replace specialist skills, expand permissions or promise background work.
 
 ## Validation
 
-V0.1.2 passed eight local static checks; the official validator was not run. There are 14 basic cases and 30 synthetic scenarios in tests/cases.json and benchmark/datasets/real-world.json. See benchmark/RUNNER.md for the offline runner. An exploratory GPT-6.2 Sol Low pilot stopped after 14/20 calls, with five complete pairs. Blind scoring and account routing verification remain incomplete. No superiority claim is made.
+V0.1.2 passed eight local static checks. The repository includes 14 basic cases, 30 generalized scenarios and an offline evaluation runner. An exploratory GPT-6.2 Sol Low A/B run stopped after 14 of 20 planned responses, including five complete pairs. Blind scoring and official specification validation remain incomplete. Superiority over the baseline has not been established. Explicit skill injection was tested, not automatic triggering.
+
+See [benchmark](benchmark/) and [SKILL.md](SKILL.md).
 
 ## License
 
