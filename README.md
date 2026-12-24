@@ -2,46 +2,48 @@
 
 **Know what to do next — and when to stop.**
 
-A lightweight Agent Skill for choosing the next valuable action across work, research, learning and creative projects. [中文指南](README.zh-CN.md)
+[简体中文](README.zh-CN.md)
 
-## Installation
+A lightweight, cross-domain Agent Skill for choosing the next valuable action when a task is uncertain, blocked, or approaching completion. Not an autonomous execution loop.
 
-Choose the command for your host:
+## Quick start
 
-```bash
-# Codex
-git clone https://github.com/yeqiana/go-what.git ~/.agents/skills/go-what
-# Claude Code
-git clone https://github.com/yeqiana/go-what.git ~/.claude/skills/go-what
+From your project root (Codex):
+
+```sh
+git clone https://github.com/yeqiana/go-what.git .agents/skills/go-what
 ```
 
-For project-scoped installation use the corresponding project-relative skill directory. Other hosts may use different paths. Keep the folder name `go-what` and `SKILL.md` inside it. Reload the host if discovery fails.
+For Claude Code, use `.claude/skills/go-what` as the destination. For other hosts, consult their Agent Skills documentation. Keep the folder name go-what and ensure it contains SKILL.md. No additional scripts, database or API key are required by the skill itself.
 
 ## Usage
 
-In Codex use the skill picker or `$go-what` where supported; in Claude Code use `/go-what` where supported. Or ask naturally: “What should I do next?” Automatic activation depends on the host. Supply the goal, progress, constraints and evidence if missing from the conversation. Advice does not authorize execution; explicitly request execution when needed.
+Ask naturally: "What should I do next?", "Is this worth continuing?", or "We are blocked; what now?" Where supported, explicitly invoke go-what, e.g. `$go-what` in Codex or `/go-what` in Claude Code. Automatic invocation depends on the host. Provide goals, verified results, constraints and acceptance criteria if missing. Asking for advice does not authorize execution.
 
-| Example | Expected direction |
+| Situation | Expected decision |
 |---|---|
-| Unit tests pass. What next? | CONTINUE: integration validation |
-| Report meets all criteria. Polish again? | STOP: freeze the version |
-| Draft ready but facts unchecked. Next? | CONTINUE: fact-check |
-| External feedback required; no independent work remains | WAIT: identify resume condition |
-| Evidence disproves our core assumption | PIVOT: propose an alternative |
+| Unit tests pass but integration is unverified | CONTINUE: verify integration |
+| Report meets all acceptance criteria | STOP: freeze the report |
+| Essential external permission is missing | WAIT: identify resumption conditions |
+| Research disproves the core assumption | PIVOT: validate an alternative |
+| Draft is ready but historical facts are unchecked | CONTINUE: verify facts |
 
-Examples are illustrative, not measured outputs.
+Illustrative examples, not measured outputs.
 
 ## How it works
 
-Recover state, check evidence and authorization, compare up to five candidate actions, and recommend one next step with a reason and observable completion condition. CONTINUE advances the goal; WAIT identifies prerequisites; PIVOT changes direction based on evidence; STOP ends low-value or completed work while disclosing remaining gaps. Missing essential context prompts clarification. Simple questions and clear execution requests bypass the workflow unless a material blocker appears.
+Restore task state, check evidence and authorization, compare up to five feasible actions, and normally recommend one. Consider goal contribution, unlocking value, information gain, cost, risk, reversibility and timing.
 
-## Requirements and limits
+- CONTINUE: choose a valuable action.
+- WAIT: identify blockers and resumption conditions.
+- PIVOT: change direction based on evidence.
+- STOP: finish when the goal is met or further effort is not worthwhile; disclose remaining gaps.
 
-No additional scripts, database, API keys or network dependencies are required by the skill itself. The host supplies model access and tools. The skill does not grant permissions, guarantee activation or run an autonomous loop.
+Clarify missing critical information. Bypass simple questions and explicit routine continuation unless new risks or blockers emerge. Destructive actions, extra costs and major changes require confirmation.
 
 ## Validation
 
-V0.1.2: static checks passed; 14 basic cases and 30 generalized benchmark scenarios. An exploratory GPT-6.2 Sol Low A/B run stopped after 14/20 responses, with five complete pairs observed. Blind scoring was not completed; account routing was not fully verified. No performance advantage is claimed. See `tests/cases.json`, `benchmark/README.md` and `benchmark/RUNNER.md`. The runner is optional for everyday use.
+V0.1.2 passed eight local static checks; the official validator was not run. There are 14 basic cases and 30 synthetic scenarios in tests/cases.json and benchmark/datasets/real-world.json. See benchmark/RUNNER.md for the offline runner. An exploratory GPT-6.2 Sol Low pilot stopped after 14/20 calls, with five complete pairs. Blind scoring and account routing verification remain incomplete. No superiority claim is made.
 
 ## License
 
