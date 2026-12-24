@@ -54,10 +54,14 @@ Do not replan simple questions or clear execution instructions. Go What does not
 
 ## Validation
 
-V0.1.2 passed eight local static checks. The repository includes 14 basic cases, 30 generalized scenarios and an offline evaluation runner. An exploratory GPT-6.2 Sol Low A/B run stopped after 14 of 20 planned responses, including five complete pairs. Blind scoring and official specification validation remain incomplete. Superiority over the baseline has not been established. Explicit skill injection was tested, not automatic triggering.
+V0.1.3 passed eight local static checks. The repository includes 14 basic cases, 30 generalized scenarios and an offline evaluation runner. An exploratory GPT-6.2 Sol Low A/B run stopped after 14 of 20 planned responses, including five complete pairs. Blind scoring and official specification validation remain incomplete. Superiority over the baseline has not been established. Explicit skill injection was tested, not automatic triggering.
 
 See [benchmark](benchmark/) and [SKILL.md](SKILL.md).
 
 ## License
 
 See [LICENSE](LICENSE).
+
+## Minimal installation / 最小安装
+
+Copy only SKILL.md and optionally agents/openai.yaml and LICENSE. / 仅需复制 SKILL.md，可选 agents/openai.yaml 与 LICENSE。

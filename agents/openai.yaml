@@ -1,0 +1,6 @@
+interface:
+  display_name: "Go What"
+  short_description: "Choose the next valuable action or know when to stop"
+  default_prompt: "Use $go-what to choose the next valuable action."
+policy:
+  allow_implicit_invocation: true

@@ -54,8 +54,12 @@ Codex 支持显式技能提及时输入 `$go-what`；Claude Code 暴露技能命
 
 ## 验证状态
 
-V0.1.2 通过八项本地静态检查。包含 14 个基础用例、30 个泛化场景和离线评估执行器。GPT-6.2 Sol Low 探索性 A/B 实验完成 14/20 次回答，五组完整配对后停止。盲评与官方规范验证器检查未完成，尚不能证明优于原生模型。实验显式注入 Skill，未验证自动触发。
+V0.1.3 通过八项本地静态检查。包含 14 个基础用例、33 个泛化场景和离线评估执行器。GPT-6.2 Sol Low 探索性 A/B 实验完成 14/20 次回答，五组完整配对后停止。盲评与官方规范验证器检查未完成，尚不能证明优于原生模型。实验显式注入 Skill，未验证自动触发。
 
 参见 [benchmark](benchmark/) 和 [SKILL.md](SKILL.md)。
 
 许可证见 [LICENSE](LICENSE)。
+
+## Minimal installation / 最小安装
+
+Copy only SKILL.md and optionally agents/openai.yaml and LICENSE. / 仅需复制 SKILL.md，可选 agents/openai.yaml 与 LICENSE。

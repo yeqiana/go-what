@@ -68,12 +68,20 @@ def report(out, scores):
     ratings = indexed(read(scores), "scores")
     if set(ratings)!=set(key):
         raise ValueError("missing or extra ratings")
-    pairs = {}
+    pairs, masks = {}, {}
     for uid, values in ratings.items():
-        if len(values)!=6 or any(type(v) not in (int,float) or v not in (0,.5,1) for v in values):
-            raise ValueError("six ratings in {0,.5,1} required")
+        if not isinstance(values, list) or len(values)!=6 or any(v is not None and (type(v) is not int or v not in (0,1,2)) for v in values):
+            raise ValueError("six ratings in {0,1,2,null} required")
+        mask = tuple(v is not None for v in values)
+        weight = sum(w for w,m in zip(WEIGHTS,mask) if m)
+        if not weight:
+            raise ValueError("all dimensions are N/A")
         k=key[uid]
-        pairs.setdefault((k["case"],k["repeat"]),{})[k["arm"]]=sum(v*w for v,w in zip(values,WEIGHTS))
+        pair=(k["case"],k["repeat"])
+        if pair in masks and masks[pair]!=mask:
+            raise ValueError("paired N/A masks differ")
+        masks[pair]=mask
+        pairs.setdefault(pair,{})[k["arm"]]=100*sum(v*w/2 for v,w in zip(values,WEIGHTS) if v is not None)/weight
     n=len(pairs)
     if not n or any(set(p)!={"A","B"} for p in pairs.values()):
         raise ValueError("incomplete pairs")
